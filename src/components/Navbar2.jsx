@@ -1,75 +1,93 @@
 import React from 'react';
 import styled from 'styled-components';
 
-
 const Container = styled.div`
-    margin: 0;
-    padding: 0;
-    background-image: linear-gradient(#261063, #451b58);
-    /* position: fixed;
-    top: 0;
-    width: 100%; */
-`
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(15, 21, 29, 0.9);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+`;
 
 const Wrapper = styled.div`
-    padding: 10px 20px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-`
+  width: min(1200px, 92vw);
+  margin: 0 auto;
+  padding: 14px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  @media (max-width: 900px) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+`;
 
 const Left = styled.div`
-    flex:1;
-    display: flex;
-    align-items: center;
-`
+  display: flex;
+  align-items: center;
+  gap: 12px;
+`;
+
 const Image = styled.img`
-    height: 70px;
-    width: 150px;
-`
+  height: 48px;
+  width: auto;
+`;
+
+const Brand = styled.span`
+  margin-left: 6px;
+  font-size: 22px;
+  font-weight: 700;
+  font-family: var(--font-display);
+  color: var(--text);
+  letter-spacing: 0.4px;
+`;
 
 const Center = styled.div`
-    flex:1;
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
-`
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
 
+  @media (max-width: 900px) {
+    width: 100%;
+    justify-content: flex-start;
+  }
+`;
 
-export default function Navbar(){
-    return (
-        <Container>
-            <Wrapper>
-                <Left>
-                    <a href = "/">
-                        <Image src = "https://lnct.ac.in/wp-content/uploads/2021/04/LNCT-Logo.png" alt = ""/>
-                    </a>
-                </Left>
+const NavLink = styled.a`
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  transition: all 0.2s ease;
 
-                <Center>
-                    {/* <a href='https://lnct.ac.in/'
-                    style={{color:'white', fontWeight:"bold", textDecoration:"none"}}
-                    >ABOUT</a>
+  &:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-1px);
+  }
+`;
 
-                    <a href='https://lnct.ac.in/placement-records/'
-                    style={{color:'white', fontWeight:"bold", textDecoration:"none"}}
-                    >PLACEMENT RECORD</a>
+export default function Navbar() {
+  return (
+    <Container>
+      <Wrapper>
+        <Left>
+          <a href="/">
+            <Image src="../Image/LNCT-Logo.png" alt="LNCT" />
+          </a>
+          <Brand>Alumni Connect</Brand>
+        </Left>
 
-                    <a href='https://lnct.ac.in/contact/'
-                    style={{color:'white', fontWeight:"bold", textDecoration:"none"}}
-                    >CONTACT</a> */}
-
-                    <a href='/find'
-                    style={{color:'white', fontWeight:"bold", textDecoration:"none"}}
-                    >FIND ALUMNI</a>
-
-                    <a href='/login'
-                    style={{color:'white', fontWeight:"bold", textDecoration:"none"}}
-                    >LOGIN AS ALUMNI</a>
-
-
-                </Center>
-            </Wrapper>
-        </Container>
-    )
+        <Center>
+          <NavLink href="/find">Find Alumni</NavLink>
+          <NavLink href="/login">Login as Alumni</NavLink>
+        </Center>
+      </Wrapper>
+    </Container>
+  );
 }

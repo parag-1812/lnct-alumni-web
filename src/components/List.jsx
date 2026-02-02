@@ -1,46 +1,34 @@
 import styled from "styled-components";
-import { categories } from "../data"
-import ListItem from "../components/ListItem"
+import { categories } from "../data";
+import ListItem from "../components/ListItem";
 
+const Container = styled.section`
+  padding: 40px 0 20px;
+`;
 
-const Container = styled.div`
-    height: 80vh;
-    padding: 10px;
-    background-color: rgb(17 17 17 )
-`
-
-const Heading = styled.h1`
-    color: white;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-color: white;
-    //background-image: radial-gradient(at center center, #e2498a 0%, #6830c8 70%);
-    font-family: "Raleway", Sans-serif;
-    font-size: 50px;
-    font-weight: 500;
-    text-transform: uppercase;
-    margin-top: 30px;
-    margin-left: 390px;
-`
+const Heading = styled.h2`
+  width: min(1200px, 92vw);
+  margin: 0 auto 18px;
+  font-size: clamp(24px, 3vw, 34px);
+`;
 
 const Wrapper = styled.div`
-    padding: 40px;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-around;
-    margin-bottom: 0px;
-`
-
+  width: min(1200px, 92vw);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+`;
 
 export default function List() {
-    return (
-        <Container>
-            <Heading>Our Alumni From </Heading>
-            <Wrapper>
-                {categories.map(item => (
-                    <ListItem item ={item} key = {item.id}/>
-                ))}
-            </Wrapper>
-        </Container>
-    )
+  return (
+    <Container>
+      <Heading>Our Alumni From</Heading>
+      <Wrapper>
+        {categories.map(item => (
+          <ListItem item={item} key={item.id} />
+        ))}
+      </Wrapper>
+    </Container>
+  );
 }

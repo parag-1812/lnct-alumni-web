@@ -1,49 +1,45 @@
 import styled from "styled-components";
-import {Link} from 'react-router-dom';
+import { Link } from 'react-router-dom';
 
+const Card = styled.div`
+  height: 160px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  transition: transform 0.2s ease, border-color 0.2s ease;
 
-const Div1 = styled.div`
-    height: 200px;
-    width: 200px;
-    background-color: #212121;
-    cursor: pointer;
-    border-radius: 30px;
-    box-shadow: 0 8px 16px 0 rgba(0,0,0,0.5), 0 6px 20px 0 rgba(0,0,0,0.19);
-    &:hover {
-        background-color: #343434;
-        transform: scale(1.05);
-        border: solid white 0.8px;
-    }
-`
+  &:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 255, 255, 0.25);
+  }
+`;
 
 const Circle = styled.div`
-    width: 150px;
-    height: 150px;
-    border-radius: 50%;
-    background-color: #343434;
-    position: absolute;
-    margin-top: 25px;
-    margin-left: 25px;
-`
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  display: grid;
+  place-items: center;
+`;
 
 const Image = styled.img`
-    height: 100px;
-    width: 100px;
-    margin-top: 25px;
-    margin-left: 25px;
-    position: absolute;
-    border-radius: 100%;
-`
+  height: 72px;
+  width: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+`;
 
-export default function ListItem({item}) {
-    return (
-        <Div1>
-            <Link to={`find/${item.cat}`}>
-            <Circle>
-                <Image src = {item.img} alt="no img"></Image>
-            </Circle>
-            </Link>
-        </Div1>
-
-    )
+export default function ListItem({ item }) {
+  return (
+    <Link to={`find/${item.cat}`} style={{ textDecoration: "none" }}>
+      <Card>
+        <Circle>
+          <Image src={item.img} alt={item.cat} />
+        </Circle>
+      </Card>
+    </Link>
+  );
 }

@@ -1,98 +1,59 @@
 import styled from "styled-components";
-import {Link} from 'react-router-dom'
-//import { profiledata } from "../data";
+import { Link } from 'react-router-dom';
 
-const Container = styled.div`
-    height: 50vh;
-    padding: 10px;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    background-color: rgb(17 17 17 );
-    margin-bottom: 30px;
-`
+const Card = styled.div`
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+  min-height: 260px;
 
-const Wrapper = styled.div`
-    padding: 20px;
-    display: flex;
-`
+  &:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 255, 255, 0.25);
+  }
+`;
 
-const Div1 = styled.div`
-    height: 310px;
-    width: 250px;
-    background-color: #212121;
-    border-radius: 15px;
-    cursor: pointer;
-    color:white;
-    box-shadow: 0px 8px 16px 0 rgba(0,0,0,0.5), 10px 6px 20px 0px rgba(0,0,0,0.5);
+const Avatar = styled.img`
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+`;
 
-    &:hover {
-        background-color: #343434;
-        transform: scale(1.05);
-        border: solid white 0.8px;
-    }
-`
+const Name = styled.div`
+  font-weight: 700;
+  font-size: 16px;
+`;
 
-const Image = styled.img`
-    height: 150px;
-    width: 150px;
-    border-radius: 50%;
-    position: absolute;
-    margin-top: 25px;
-    margin-left: 50px;
-`
+const Meta = styled.div`
+  color: var(--muted);
+  font-size: 13px;
+`;
 
-const Ddiv = styled.div`
-    width: 250px;
-    margin-top: 170px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-around;
+const Company = styled.div`
+  font-weight: 600;
+  margin-top: auto;
+`;
 
-`
-
-const Name = styled.p`
-    margin-bottom: 0;
-    margin-top: 0;
-`
-const Name1 = styled.p`
-    margin-bottom: 0;
-    font-weight: bold;
-`
-const Name2 = styled.p`
-    margin-bottom: 0;
-    margin-top: 0;
-    font-weight: bold;
-`
-
-export default function profile({item}) {
-    return (
-        <Container>
-            <Link to = {`/profile/${item._id}`} 
-            style={{
-                    textDecoration:"None", 
-                    color: "black",
-                    "&:hover" : {
-                        color: "white"
-                    }
-                }}>
-                <Wrapper>
-                    <Div1>
-                        <Image src = {item.profilePic}></Image>
-                        <Ddiv>
-                            <Name1>{item.fullName.toUpperCase()} <br/></Name1>
-                            <div style={{display:"flex", flexDirection:"column",justifyContent:"center", alignItems:"center"}}>
-                                <Name>{item.college}</Name>
-                                <Name>{item.branch}</Name>
-                                <Name>{item.passingYear}</Name>
-                            </div>
-                            
-                            <Name2>{item.company.toUpperCase()}</Name2>
-                        </Ddiv>
-                    </Div1>
-                </Wrapper>
-            </Link>
-        </Container>
-    )
+export default function Profile({ item }) {
+  return (
+    <Link
+      to={`/profile/${item._id}`}
+      style={{ textDecoration: "none", color: "inherit" }}
+    >
+      <Card>
+        <Avatar src={item.profilePic} alt={item.fullName} />
+        <Name>{item.fullName}</Name>
+        <Meta>{item.college} · {item.branch}</Meta>
+        <Meta>Batch {item.passingYear}</Meta>
+        <Company>{item.company}</Company>
+      </Card>
+    </Link>
+  );
 }

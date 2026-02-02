@@ -1,72 +1,108 @@
 import styled from "styled-components";
 
-const Container = styled.div`
-    height: 100px;
-    background-color: rgb(17 17 17 );
-`
-
-const Text = styled.p`
-    color: #b82020;
-    margin-left: 400px;
-    margin-top: 20px;
-    margin-bottom: 0;
-`
-
-const ImageL = styled.img`
-    height: 20px;
-    width: 20px;
-    margin-top: 5px;
-    margin-right: 0px;
-`
-
-const ImageI = styled.img`
-    height: 20px;
-    width: 20px;
-    margin-top: 5px;
-`
+const Container = styled.footer`
+  padding: 28px 0 40px;
+  background: rgba(15, 21, 29, 0.9);
+  border-top: 1px solid var(--border);
+`;
 
 const Wrapper = styled.div`
-    display: flex;
-`
+  width: min(1200px, 92vw);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+`;
 
-const Wrapper2 = styled.div`
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-top: 10px;
-`
+const Note = styled.p`
+  color: var(--muted);
+  margin: 0;
+  font-size: 14px;
+`;
 
-export default function Footer(){
-    return(
-        <Container>
-            <Wrapper>
-                <Text>
-                    *Note: This is not an offical webiste, it's just for helping our juniors.
-                </Text>
-            </Wrapper>
+const SocialRow = styled.div`
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+`;
 
-            <Wrapper2>
-                
-                <a href = "https://www.linkedin.com/in/shesh2509/" rel="noreferrer" target="_blank" style={{color:"white", textDecoration:"none"}}>
-                    <ImageL src = "../Image/linkedin.png" />
-                </a>
-                <a href = "https://www.linkedin.com/in/shesh2509/" rel="noreferrer" target="_blank" style={{color:"white", textDecoration:"none"}}>
-                    <p style={{color:"white", marginLeft:"0px", marginRight:"10px"}}>@shesh</p>
-                </a>
-                
-                <p style={{color:"white"}}>Copyright @ SHESH</p>
-                <a href = "https://www.instagram.com/shesh2509/" rel="noreferrer" target="_blank" style={{color:"white", marginLeft:"20px", textDecoration:"none"}}>
-                    <ImageI src = "../Image/instagram.png"/>
-                </a>
-                <a href = "https://www.instagram.com/shesh2509/" rel="noreferrer" target="_blank" style={{color:"white", textDecoration:"none"}}>
-                    <p style={{color:"white"}}>@shesh</p>
-                </a>
-                
+const SocialLink = styled.a`
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  transition: all 0.2s ease;
 
-            </Wrapper2>
-            
-           
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.25);
+    transform: translateY(-1px);
+  }
+`;
 
-        </Container>
-    )
+const ImageL = styled.img`
+  height: 18px;
+  width: 18px;
+`;
+
+const ImageI = styled.img`
+  height: 18px;
+  width: 18px;
+`;
+
+const ImageG = styled.img`
+  height: 18px;
+  width: 18px;
+`;
+
+const Copyright = styled.p`
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+`;
+
+export default function Footer() {
+  return (
+    <Container>
+      <Wrapper>
+        <Note>
+          Note: This is not an official website, it is built to help our juniors.
+        </Note>
+        <SocialRow>
+          <SocialLink
+            href="https://www.linkedin.com/in/paraggupta7023/"
+            rel="noreferrer"
+            target="_blank"
+          >
+            <ImageL src="../Image/linkedin.png" />
+            <span>@paraggupta7023</span>
+          </SocialLink>
+
+          <SocialLink
+            href="https://www.instagram.com/gupta_parag_18/?hl=en"
+            rel="noreferrer"
+            target="_blank"
+          >
+            <ImageI src="../Image/instagram.png" />
+            <span>@gupta_parag_18</span>
+          </SocialLink>
+
+          <SocialLink
+            href="https://github.com/parag-1812"
+            rel="noreferrer"
+            target="_blank"
+          >
+            <ImageG src="../Image/github.png" />
+            <span>@parag-1812</span>
+          </SocialLink>
+
+          <Copyright>Copyright @Parag Gupta</Copyright>
+        </SocialRow>
+      </Wrapper>
+    </Container>
+  );
 }

@@ -3,148 +3,292 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import Batch from "../components/Batch";
 import List from "../components/List";
-import { Link} from "react-router-dom";
-import { useNavigate } from 'react-router-dom';
+import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import { useEffect, useState } from "react";
 
-const Container1 = styled.div``
+const Container1 = styled.div``;
 
-const Container = styled.div`
-    width: 100%;
-    height: 500px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    //background-image: linear-gradient(#431d5a, #52104a);
-    background-color: rgb(17 17 17 );
-    margin-bottom: 0;
-`
+const Hero = styled.section`
+  padding: 60px 0 40px;
+`;
 
-const Wrapper = styled.div`
-    padding: 0px 60px;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-`
+const HeroWrap = styled.div`
+  width: min(1200px, 92vw);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 36px;
+  align-items: center;
 
-const Sdiv = styled.div`
-    /* margin-left: 50px; */
-`
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+`;
 
-const Idiv = styled.div`
-    margin-top: -70px;
-    margin-right: 50px;
-    /* margin-left: 20px; */
-`
+const HeroLeft = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+`;
 
-const Adiv = styled.div`
-    /* margin-right: 30px; */
-`
+const HeroTitle = styled.h1`
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4vw, 52px);
+  margin: 0;
+  color: var(--text);
+`;
 
-const Text = styled.h1`
-    color: white;
-    font-size: 35px;
-    font-weight: 600;
+const HeroSubtitle = styled.p`
+  margin: 0;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.6;
+`;
 
-    &:hover{
-        transform: scale(1.1);
-    }
-`
-const Button = styled.button`
-    width: 80%;
-    border: none;
-    border-radius: 5px;
-    padding: 15px 20px;
-    background-color: #343434;
-    color: white;
-    font-weight: bold;
-    font-size: 20px;
-    cursor: pointer;
-    margin-top: 30px;
-    margin-bottom: 20px;
-    align-items: center;
-    box-shadow: 0 8px 16px 0 rgba(0,0,0,0.5), 0 6px 20px 0 rgba(0,0,0,0.19);
+const HeroActions = styled.div`
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+`;
 
-    &:hover{
-        background-color: #212121;
-        color: white;
-        transform: scale(1.05);
-        border: solid white 0.8px;
-    }
-`
-const Image = styled.img`
-    width: 400px;
-    height: 400px;
-    margin-top: 0;
-    animation: rotation 30s infinite linear;
+const Stats = styled.div`
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
 
-    @keyframes rotation {
-        from{
-            transform: rotate(0deg);
-        }
-        to{
-            transform: rotate(359deg);
-        }
-    }
-`
+  @media (max-width: 700px) {
+    grid-template-columns: 1fr;
+  }
+`;
 
+const StatCard = styled.div`
+  padding: 16px;
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+`;
 
+const StatValue = styled.div`
+  font-size: 20px;
+  font-weight: 700;
+`;
+
+const StatLabel = styled.div`
+  color: var(--muted);
+  font-size: 13px;
+`;
+
+const HeroCard = styled.div`
+  padding: 28px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+`;
+
+const HeroCardTitle = styled.h3`
+  margin: 0 0 10px 0;
+  font-size: 20px;
+`;
+
+const HeroCardList = styled.ul`
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+  line-height: 1.6;
+`;
+
+const FeaturedSection = styled.section`
+  padding: 10px 0 50px;
+`;
+
+const SectionHeader = styled.div`
+  width: min(1200px, 92vw);
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+`;
+
+const SectionTitle = styled.h2`
+  margin: 0;
+  font-size: clamp(24px, 3vw, 34px);
+`;
+
+const FeaturedGrid = styled.div`
+  width: min(1200px, 92vw);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+
+  @media (max-width: 900px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+  }
+`;
+
+const FeaturedCard = styled.div`
+  padding: 18px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.05);
+  display: flex;
+  gap: 16px;
+  align-items: center;
+`;
+
+const FeaturedAvatar = styled.img`
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+`;
+
+const FeaturedInfo = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+`;
+
+const FeaturedName = styled.div`
+  font-weight: 700;
+`;
+
+const FeaturedMeta = styled.div`
+  color: var(--muted);
+  font-size: 13px;
+`;
+
+const Loading = styled.div`
+  color: var(--muted);
+  font-size: 14px;
+  padding: 10px 0;
+`;
 
 export default function Home() {
-    const enrollmentNumber = localStorage.getItem('enrollmentNumber');
-    const navigate = useNavigate();
+  const enrollmentNumber = localStorage.getItem('enrollmentNumber');
+  const navigate = useNavigate();
+  const [featured, setFeatured] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-    const getProfile = async() => {
-        try{
-            const enrollmentNumber = localStorage.getItem('enrollmentNumber');
-            //const res = await axios.get(`http://localhost:5000/api/find?enrollment=${enrollmentNumber}`);
-            const res = await axios.get(`https://alumni-app-beryl.vercel.app/api/find?enrollment=${enrollmentNumber}`);
-            const user = res.data.find(user => user.enrollmentNumber === enrollmentNumber);
-            navigate(`/profile/${user._id}`);
-        }catch(err){
-          console.error(err);
-        }
+  const getProfile = async () => {
+    try {
+      const stored = localStorage.getItem('enrollmentNumber');
+      const res = await axios.get(
+        `https://alumni-app-beryl.vercel.app/api/find?enrollment=${stored}`
+      );
+      const user = res.data.find(user => user.enrollmentNumber === stored);
+      navigate(`/profile/${user._id}`);
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  useEffect(() => {
+    const fetchFeatured = async () => {
+      try {
+        const res = await axios.get("https://alumni-app-beryl.vercel.app/api/find");
+        setFeatured(res.data.slice(0, 3));
+      } catch (err) {
+        console.error(err);
+      } finally {
+        setLoading(false);
+      }
     };
+    fetchFeatured();
+  }, []);
 
-    return (
-        <Container1>
-            <Navbar/>
-            <Container>
-                <Wrapper>
-                <Sdiv>
-                    <Text>Know Your Alumni And Their Interview Experience</Text>
-                    <Link to = "/find">
-                        <Button>FIND ALUMNI</Button>
-                    </Link>
-                    
-                </Sdiv>
+  return (
+    <Container1>
+      <Navbar />
 
-                <Idiv>
-                    <Image src = "../Image/Home.png" alt = ""/>
-                </Idiv>
+      <Hero>
+        <HeroWrap>
+          <HeroLeft>
+            <HeroTitle>Connect with Alumni. Share the Journey.</HeroTitle>
+            <HeroSubtitle>
+              Discover alumni, explore their interview experiences, and help juniors
+              with authentic guidance and career insights.
+            </HeroSubtitle>
+            <HeroActions>
+              <Link to="/find">
+                <button className="btn-primary">Find Alumni</button>
+              </Link>
+              {enrollmentNumber ? (
+                <button className="btn-ghost" onClick={getProfile}>
+                  Your Profile
+                </button>
+              ) : (
+                <Link to="/register">
+                  <button className="btn-ghost">Register as Alumni</button>
+                </Link>
+              )}
+            </HeroActions>
+            <Stats>
+              <StatCard>
+                <StatValue>One Place</StatValue>
+                <StatLabel>All alumni profiles</StatLabel>
+              </StatCard>
+              <StatCard>
+                <StatValue>Verified</StatValue>
+                <StatLabel>Real interview experiences</StatLabel>
+              </StatCard>
+              <StatCard>
+                <StatValue>Guided</StatValue>
+                <StatLabel>Support for juniors</StatLabel>
+              </StatCard>
+            </Stats>
+          </HeroLeft>
 
-                <Adiv>
-                    <Text>Guide Your Juniors By Sharing Your Interiew Experience</Text>
+          <HeroCard>
+            <HeroCardTitle>Why this helps</HeroCardTitle>
+            <HeroCardList>
+              <li>Learn what interview rounds look like</li>
+              <li>Connect with alumni by company</li>
+              <li>Build a stronger placement network</li>
+            </HeroCardList>
+          </HeroCard>
+        </HeroWrap>
+      </Hero>
 
-                    {enrollmentNumber ? (
-                        
-                        <Button onClick={getProfile}>Your Profile</Button>
-                        
-                    ) : (
-                        <Link to="/register">
-                        <Button>REGISTER AS ALUMNI</Button>
-                        </Link>
-                    )}
-                </Adiv>
-                </Wrapper>
-                
-            </Container>
+      <FeaturedSection>
+        <SectionHeader>
+          <SectionTitle>Featured Alumni</SectionTitle>
+          <Link to="/find" style={{ textDecoration: "none" }}>
+            <button className="btn-ghost">Explore all</button>
+          </Link>
+        </SectionHeader>
+        {loading ? (
+          <div className="section">
+            <Loading>Loading featured profiles...</Loading>
+          </div>
+        ) : (
+          <FeaturedGrid>
+            {featured.map(profile => (
+              <FeaturedCard key={profile._id}>
+                <FeaturedAvatar src={profile.profilePic} alt={profile.fullName} />
+                <FeaturedInfo>
+                  <FeaturedName>{profile.fullName}</FeaturedName>
+                  <FeaturedMeta>{profile.company} · {profile.passingYear}</FeaturedMeta>
+                </FeaturedInfo>
+              </FeaturedCard>
+            ))}
+          </FeaturedGrid>
+        )}
+      </FeaturedSection>
 
-            <List/>
-            <Batch/>
-            <Footer/>
-        </Container1>
-        
-
-    )
+      <List />
+      <Batch />
+      <Footer />
+    </Container1>
+  );
 }

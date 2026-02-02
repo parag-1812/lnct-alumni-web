@@ -4,85 +4,139 @@ import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 
 const Container = styled.div`
-    margin: 0;
-    padding: 0;
-    background-color: rgb(17 17 17 );
-`
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(15, 21, 29, 0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+`;
 
 const Wrapper = styled.div`
-    padding: 10px 20px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-`
+  width: min(1200px, 92vw);
+  margin: 0 auto;
+  padding: 14px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  @media (max-width: 900px) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+`;
 
 const Left = styled.div`
-    flex:1;
-    display: flex;
-    align-items: center;
-`
+  display: flex;
+  align-items: center;
+  gap: 12px;
+`;
+
 const Image = styled.img`
-    height: 70px;
-    width: 150px;
-`
+  height: 48px;
+  width: auto;
+`;
+
+const Brand = styled.span`
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.4px;
+`;
 
 const Center = styled.div`
-    flex:1;
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
-`
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 18px;
+  flex-wrap: wrap;
 
+  @media (max-width: 900px) {
+    justify-content: flex-start;
+    width: 100%;
+  }
+`;
 
-export default function Navbar(){
+const NavLink = styled.a`
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  transition: all 0.2s ease;
 
-    const enrollmentNumber = localStorage.getItem('enrollmentNumber');
+  &:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-1px);
+  }
+`;
 
-    const handleLogout = () => {
-        localStorage.removeItem('enrollmentNumber');
-        localStorage.removeItem('accessToken');
-        window.location.href = '/';
+const NavButton = styled.button`
+  color: var(--text);
+  font-weight: 600;
+  font-size: 15px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.25);
+    transform: translateY(-1px);
+  }
+`;
+
+export default function Navbar() {
+  const enrollmentNumber = localStorage.getItem('enrollmentNumber');
+
+  const handleLogout = () => {
+    localStorage.removeItem('enrollmentNumber');
+    localStorage.removeItem('accessToken');
+    window.location.href = '/';
+  };
+
+  const navigate = useNavigate();
+
+  const getProfile = async () => {
+    try {
+      const stored = localStorage.getItem('enrollmentNumber');
+      const res = await axios.get(
+        `https://alumni-app-beryl.vercel.app/api/find?enrollment=${stored}`
+      );
+      const user = res.data.find(user => user.enrollmentNumber === stored);
+      navigate(`/profile/${user._id}`);
+    } catch (err) {
+      console.error(err);
     }
+  };
 
-    const navigate = useNavigate();
+  return (
+    <Container>
+      <Wrapper>
+        <Left>
+          <a href="/">
+            <Image src="../Image/LNCT-Logo.png" alt="LNCT" />
+          </a>
+          <Brand>Alumni Connect</Brand>
+        </Left>
 
-    const getProfile = async() => {
-        try{
-            const enrollmentNumber = localStorage.getItem('enrollmentNumber');
-            // const res = await axios.get(`http://localhost:5000/api/find?enrollment=${enrollmentNumber}`);
-            const res = await axios.get(`https://alumni-app-beryl.vercel.app/api/find?enrollment=${enrollmentNumber}`);
-            const user = res.data.find(user => user.enrollmentNumber === enrollmentNumber);
-            navigate(`/profile/${user._id}`);
-        }catch(err){
-          console.error(err);
-        }
-    };
-    return (
-        <Container>
-            <Wrapper>
-                <Left>
-                    <a href = "/">
-                        <Image src = "../Image/LNCT-Logo.png" alt = ""/>
-                    </a>
-                </Left>
-
-                <Center>
-                    <a href='/find'
-                    style={{color:'white', fontWeight:"bold", textDecoration:"none", marginLeft:"10px"}}
-                    >FIND ALUMNI</a>
-
-                    {enrollmentNumber ? (
-                        <div>
-                            <button onClick={getProfile} style={{ color: 'white', fontWeight: "bold", fontSize:'18px', marginLeft: "10px", border: "none", background: "none", cursor: "pointer" }}>{enrollmentNumber}</button>
-                            <button onClick={handleLogout} style={{ color: 'white', fontWeight: "bold", fontSize:'18px', marginLeft: "10px", border: "none", background: "none", cursor: "pointer" }}>Logout</button>
-                        </div>
-                    ) : (
-                        <a href='/login'
-                        style={{color:'white', fontWeight:"bold", textDecoration:"none", marginLeft:"10px"}}
-                        >LOGIN AS ALUMNI</a>
-                    )}
-                </Center>
-            </Wrapper>
-        </Container>
-    )
+        <Center>
+          <NavLink href="/find">Find Alumni</NavLink>
+          {enrollmentNumber ? (
+            <>
+              <NavButton onClick={getProfile}>{enrollmentNumber}</NavButton>
+              <NavButton onClick={handleLogout}>Logout</NavButton>
+            </>
+          ) : (
+            <NavLink href="/login">Login as Alumni</NavLink>
+          )}
+        </Center>
+      </Wrapper>
+    </Container>
+  );
 }
